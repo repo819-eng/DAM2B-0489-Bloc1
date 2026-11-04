@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Traducció a l'anglès. Les claus (name) són les mateixes que a values/strings.xml. -->
+<resources>
+
+    <string name="app_name">Converter</string>
+
+    <!-- Menú principal (MainActivity) -->
+    <string name="boto_temperatura">Temperature</string>
+    <string name="boto_longitud">Length</string>
+    <string name="boto_massa">Mass</string>
+    <string name="menu_subtitle">Select a quantity to convert</string>
+
+    <!-- Títols de les pantalles (etiquetes de les Activities al manifest) -->
+    <string name="temperatura_titol">Temperature converter</string>
+    <string name="longitud_titol">Length converter</string>
+    <string name="massa_titol">Mass converter</string>
+
+    <!-- Formulari comú dels tres conversors -->
+    <string name="label_valor">Enter the value:</string>
+    <string name="hint_valor">E.g. 25.5</string>
+    <string name="label_de">Convert from:</string>
+    <string name="label_a">Convert to:</string>
+    <string name="boto_convertir">Convert</string>
+
+    <!-- Unitats de temperatura -->
+    <string name="celsius">Celsius (°C)</string>
+    <string name="fahrenheit">Fahrenheit (°F)</string>
+    <string name="kelvin">Kelvin (K)</string>
+
+    <!-- Unitats de longitud -->
+    <string name="quilometre">Kilometre (km)</string>
+    <string name="milla">Mile (mi)</string>
+    <string name="yarda">Yard (yd)</string>
+
+    <!-- Unitats de massa -->
+    <string name="quilogram">Kilogram (kg)</string>
+    <string name="lliura">Pound (lb)</string>
+    <string name="unca">Ounce (oz)</string>
+
+    <!-- Resultat -->
+    <string name="resultat_label">Result:</string>
+    <string name="resultat_inicial">—</string>
+
+    <!-- Errors -->
+    <string name="error_buid">Enter a value</string>
+    <string name="error_numeric">Enter a valid number</string>
+    <string name="error_unitats">Select different units</string>
+    <string name="error_generic">Conversion error</string>
+
+</resources>
