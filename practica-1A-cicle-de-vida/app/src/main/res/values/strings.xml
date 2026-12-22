@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CicleVidaApp</string>
+    <string name="estat_inicial">Estat: (esperant...)</string>
+</resources>
