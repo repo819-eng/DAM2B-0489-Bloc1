@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Paleta de colors del TEMA NOCTURN.
+    Mateixos noms que res/values/colors.xml, amb valors foscos.
+    Android la tria automàticament quan el sistema està en mode fosc.
+-->
+<resources>
+
+    <!-- Marca -->
+    <color name="primary">#FFD0BCFF</color>
+    <color name="primary_dark">#FF4F378B</color>
+    <color name="on_primary">#FF381E72</color>
+    <color name="primary_container">#FF4F378B</color>
+    <color name="on_primary_container">#FFEADDFF</color>
+
+    <!-- Superfície -->
+    <color name="background">#FF1C1B1F</color>
+    <color name="surface">#FF1C1B1F</color>
+    <color name="on_surface">#FFE6E1E5</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFE6E1E5</color>
+    <color name="text_secondary">#FFCAC4D0</color>
+
+    <!-- Resultat -->
+    <color name="resultat_background">#FF4F378B</color>
+    <color name="resultat_text">#FFEADDFF</color>
+
+    <!-- Error -->
+    <color name="error">#FFF2B8B5</color>
+    <color name="on_error">#FF601410</color>
+
+    <!-- Divisor -->
+    <color name="divider">#FF49454F</color>
+
+</resources>
