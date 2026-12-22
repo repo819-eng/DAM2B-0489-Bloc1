@@ -13,4 +13,12 @@
         android:textSize="18sp"
         android:text="@string/estat_inicial" />
 
+    <!-- T4: comptador de creacions de l'activitat -->
+    <TextView
+        android:id="@+id/textComptador"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textSize="18sp" />
+
 </LinearLayout>

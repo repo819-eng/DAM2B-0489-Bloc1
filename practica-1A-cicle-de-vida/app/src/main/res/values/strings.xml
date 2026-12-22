@@ -2,4 +2,10 @@
 <resources>
     <string name="app_name">CicleVidaApp</string>
     <string name="estat_inicial">Estat: (esperant...)</string>
+
+    <!-- Plantilla: %1$s = nom de l'últim mètode del cicle de vida -->
+    <string name="estat_actual">Estat: %1$s</string>
+
+    <!-- Plantilla: %1$d = vegades que s'ha creat l'activitat -->
+    <string name="text_comptador">Creacions de l\'activitat: %1$d</string>
 </resources>

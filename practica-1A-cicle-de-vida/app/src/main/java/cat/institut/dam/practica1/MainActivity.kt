@@ -7,42 +7,66 @@ import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
 
-    // Etiqueta que utilitzarem per filtrar els missatges al Logcat
-    private val ETIQUETA = "CicleVida"
+    companion object {
+        // Etiqueta única per filtrar al Logcat (tag:CicleVida); declarada un sol cop (DRY)
+        private const val ETIQUETA = "CicleVida"
 
-    // Referència opcional al TextView on mostrarem l'estat actual
+        // El companion object viu mentre viu el procés, no l'Activity:
+        // per això sobreviu a la destrucció/recreació en girar la pantalla
+        private var comptadorOnCreate = 0
+    }
+
+    // Referència al TextView on mostrem l'últim mètode cridat
     private lateinit var textEstat: TextView
+
+    // Referència al TextView del comptador de creacions
+    private lateinit var textComptador: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // TODO: Inicialitzar textEstat amb findViewById si l'utilitzeu
-        // TODO: Registrar amb Log.d que s'ha cridat onCreate()
+        // Les vistes només existeixen després de setContentView
+        textEstat = findViewById(R.id.textEstat)
+        textComptador = findViewById(R.id.textComptador)
+
+        comptadorOnCreate++
+        textComptador.text = getString(R.string.text_comptador, comptadorOnCreate)
+
+        registra("onCreate()", "L'activitat s'està creant (crida número $comptadorOnCreate)")
     }
 
     override fun onStart() {
         super.onStart()
-        // TODO: Registrar amb Log.d que s'ha cridat onStart()
+        registra("onStart()", "L'activitat es fa visible per a l'usuari")
     }
 
     override fun onResume() {
         super.onResume()
-        // TODO: Registrar amb Log.d que s'ha cridat onResume()
+        registra("onResume()", "L'activitat passa a primer pla i obté el focus")
     }
 
     override fun onPause() {
         super.onPause()
-        // TODO: Registrar amb Log.d que s'ha cridat onPause()
+        registra("onPause()", "L'activitat perd el focus (encara pot ser parcialment visible)")
     }
 
     override fun onStop() {
         super.onStop()
-        // TODO: Registrar amb Log.d que s'ha cridat onStop()
+        registra("onStop()", "L'activitat deixa de ser visible per a l'usuari")
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        // TODO: Registrar amb Log.d que s'ha cridat onDestroy()
+        registra("onDestroy()", "L'activitat s'està destruint i s'allibera de memòria")
+    }
+
+    /**
+     * Els sis mètodes fan el mateix (registrar al Logcat i mostrar l'estat),
+     * així que ho centralitzem aquí per no repetir codi.
+     */
+    private fun registra(metode: String, descripcio: String) {
+        Log.d(ETIQUETA, "$metode -> $descripcio")
+        textEstat.text = getString(R.string.estat_actual, metode)
     }
 }
