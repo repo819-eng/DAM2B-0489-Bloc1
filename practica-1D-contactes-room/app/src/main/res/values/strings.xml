@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    PROJECTE FINAL 1C — textos de l'aplicació (català, idioma per defecte).
+
+    Els textos no s'escriuen mai directament als layouts: es posen aquí i es
+    referencien amb @string/nom_del_text.
+-->
+<resources>
+
+    <string name="app_name">Contactes</string>
+
+    <!-- Pantalla principal -->
+    <string name="titol_principal">Els meus contactes</string>
+    <string name="cerca_hint">Cerca per nom, ciutat o correu</string>
+    <string name="btn_actualitza">Actualitza</string>
+    <string name="btn_afegir">Afegeix un contacte</string>
+
+    <!-- Alta de contacte -->
+    <string name="titol_afegir">Contacte nou</string>
+    <string name="camp_nom">Nom i cognoms</string>
+    <string name="camp_email">Correu electrònic</string>
+    <string name="camp_telefon">Telèfon</string>
+    <string name="camp_ciutat">Ciutat</string>
+    <string name="camp_web">Pàgina web</string>
+    <string name="btn_desa">Desa</string>
+    <string name="btn_cancel">Cancel·la</string>
+    <string name="error_camps_obligatoris">El nom i el correu són obligatoris</string>
+    <string name="contacte_desat">Contacte desat</string>
+    <string name="esborrar_titol">Esborrar el contacte</string>
+    <string name="esborrar_missatge">Segur que vols esborrar «%1$s»?</string>
+    <string name="btn_esborrar">Esborra</string>
+    <string name="txt_buit">No hi ha cap contacte a la llista</string>
+    <string name="txt_buit_cerca">Cap contacte coincideix amb la cerca</string>
+    <string name="error_carrega">No s\'han pogut carregar els contactes</string>
+
+    <!-- Pantalla de detall -->
+    <string name="lbl_email">Correu electrònic</string>
+    <string name="lbl_telefon">Telèfon</string>
+    <string name="lbl_adreca">Adreça</string>
+    <string name="lbl_web">Pàgina web</string>
+    <string name="lbl_favorit">Favorit</string>
+    <string name="btn_trucar">Trucar</string>
+    <string name="btn_correu">Escriu</string>
+    <string name="btn_mapa">Mapa</string>
+    <string name="btn_web">Web</string>
+    <string name="btn_alarma">Alarma</string>
+    <string name="btn_galeria">Galeria</string>
+    <string name="desc_foto">Foto del contacte</string>
+    <string name="error_contacte">No s\'ha trobat el contacte</string>
+    <string name="error_app_no_disponible">No hi ha cap aplicació disponible</string>
+
+    <!-- Permisos i notificacions -->
+    <string name="permis_denegada">Permís denegat: no es mostraran notificacions</string>
+    <string name="notificacio_titol">Contactes actualitzats</string>
+    <plurals name="notificacio_text">
+        <item quantity="one">S\'ha carregat %1$d contacte</item>
+        <item quantity="other">S\'han carregat %1$d contactes</item>
+    </plurals>
+    <string name="canal_notificacions">Contactes</string>
+
+    <!-- Alarma -->
+    <string name="alarma_missatge">Crida amb %1$s</string>
+
+</resources>
