@@ -126,6 +126,8 @@ class ContacteDetallActivity : AppCompatActivity() {
     private fun boto(id: Int, actiu: Boolean, accio: () -> Unit) {
         val boto = findViewById<Button>(id)
         boto.isEnabled = actiu
+        // L'estil del botó no canvia de color en desactivar-lo: es fa més clar aquí.
+        boto.alpha = if (actiu) 1f else 0.4f
         boto.setOnClickListener { accio() }
     }
 
