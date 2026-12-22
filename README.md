@@ -1,12 +1,12 @@
-# DAM2B · 0489 Programació multimèdia i dispositius mòbils — Bloc 1
+# Prácticas de Android - Bloc 1
 
-Renzo Povis
+Hola, soy Renzo Povis, de DAM2B. Aquí están mis prácticas del Bloc 1 de Programació multimèdia i dispositius mòbils (0489). Cada una está en su carpeta, con el código y el informe en PDF.
 
-| Pràctica | Carpeta |
-|---|---|
-| 1A · Cicle de vida d'una aplicació | [practica-1A-cicle-de-vida](practica-1A-cicle-de-vida) |
-| 1B · Conversor d'unitats | [practica-1B-conversor](practica-1B-conversor) |
-| 1C · Contactes | [practica-1C-contactes](practica-1C-contactes) |
-| 1D · Contactes amb Room | [practica-1D-contactes-room](practica-1D-contactes-room) |
+- [1A - Ciclo de vida](practica-1A-cicle-de-vida): una app que enseña qué hace Android cuando la abres, la cierras o giras el móvil.
+- [1B - Conversor](practica-1B-conversor): convierte temperatura, longitud y masa.
+- [1C - Contactos](practica-1C-contactes): una agenda que baja los contactos de internet.
+- [1D - Contactos con Room](practica-1D-contactes-room): la misma agenda, pero guarda los contactos en una base de datos.
 
-Cada carpeta és un projecte independent. A Android Studio: **File > Open** i tria la carpeta de la pràctica (la que té `settings.gradle.kts`), no l'arrel del repositori. Cal JDK 17 o 21.
+## Cómo abrirlas
+
+En Android Studio, dale a **File > Open** y elige la carpeta de una práctica (no la carpeta entera del repo). Si Gradle da error por la versión de Java, pon la 21.
