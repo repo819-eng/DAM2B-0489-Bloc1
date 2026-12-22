@@ -1,28 +1,28 @@
 package cat.institut.dam.contactes
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 /**
  * MainActivity — la llista de contactes.
  *
- * Aquesta classe és l'esquelet de la Pràctica 1D: la interfície ja està
- * connectada, però la part de les dades (Room + ViewModel) i l'alta d'un
- * contacte les has de fer tu. Busca els TODO.
- *
- * La resta de peces ja les tens al projecte:
- * - `Contacte.kt` — el model (entitat de Room)
- * - `ContactesService.kt` — lectura de contactes de la xarxa i del fitxer local
- * - `ContacteAdapter.kt` — l'adapter del RecyclerView
+ * No carrega dades ni filtra: connecta les vistes, crida el ViewModel i
+ * observa els seus LiveData. Quan la base de dades canvia, la llista arriba sola.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -38,6 +38,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var txtBuit: TextView
     private lateinit var rvContactes: RecyclerView
     private lateinit var adapter: ContacteAdapter
+    private lateinit var viewModel: ContactesViewModel
+
+    /** Total de l'última importació, per a la notificació. */
+    private var totalCarregats = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,34 +55,84 @@ class MainActivity : AppCompatActivity() {
         txtBuit = findViewById(R.id.txtBuit)
         rvContactes = findViewById(R.id.rvContactes)
 
-        // TODO 1: crea el ContacteAdapter, assigna'l al RecyclerView i posa-li
-        //         un LinearLayoutManager.
-        //
-        //         rvContactes.layoutManager = LinearLayoutManager(this)
-        //         rvContactes.adapter = adapter
+        viewModel = ViewModelProvider(this)[ContactesViewModel::class.java]
 
-        // TODO 2: crea el ContactesViewModel amb ViewModelProvider i observa
-        //         `contactes`, `carregant` i `contactesCarregats`.
-        //         - `contactes` omple l'adapter.
-        //         - `carregant` controla `pbCarga` i amaga `txtBuit` mentre es
-        //           carrega.
-        //         - `contactesCarregats` només arriba després d'una importació
-        //           correcta; és quan s'ha de mostrar la notificació.
-        //         Crida `viewModel.carregaInicial()` abans de registrar els
-        //         observadors.
-        //
-        //         viewModel = ViewModelProvider(this)[ContactesViewModel::class.java]
-        //         viewModel.carregaInicial()
-        //         viewModel.contactes.observe(this) { contactes -> ... }
+        adapter = ContacteAdapter(
+            onContacteClick = { contacte -> obreDetall(contacte) },
+            onFavoritClick = { contacte ->
+                viewModel.desa(contacte.copy(favorit = !contacte.favorit))
+            }
+        )
+        rvContactes.layoutManager = LinearLayoutManager(this)
+        rvContactes.adapter = adapter
 
-        // TODO 3: el cercador ha de canviar el filtre del ViewModel a cada tecla.
-        //
-        //         etCerca.doAfterTextChanged { text -> viewModel.cerca(...) }
+        etCerca.doAfterTextChanged { text -> viewModel.cerca(text?.toString().orEmpty()) }
+        btnActualitza.setOnClickListener { viewModel.recarrega() }
+        btnAfegir.setOnClickListener { obreAfegir() }
 
-        // TODO 4: el botó «Actualitza» importa de nou les dades de prova.
-        //         El botó «Afegeix» obre AfegirContacteActivity.
+        viewModel.carregaInicial()
+        observaViewModel()
 
-        demanaPermisNotificacions()
+        // Només en obrir l'app: en girar el mòbil el diàleg pot continuar obert.
+        if (savedInstanceState == null) demanaPermisNotificacions()
+    }
+
+    private fun observaViewModel() {
+        viewModel.contactes.observe(this) { contactes ->
+            adapter.actualitza(contactes)
+            actualitzaTextBuit(contactes)
+        }
+        viewModel.carregant.observe(this) { carregant ->
+            pbCarga.visibility = if (carregant) View.VISIBLE else View.GONE
+            actualitzaTextBuit(viewModel.contactes.value)
+        }
+        viewModel.contactesCarregats.observe(this) { quantitat ->
+            if (quantitat != null) {
+                totalCarregats = quantitat
+                notificaCarrega(quantitat)
+                viewModel.contactesCarregatsMostrats()
+            }
+        }
+        viewModel.error.observe(this) { hiHaError ->
+            if (hiHaError) {
+                Toast.makeText(this, R.string.error_carrega, Toast.LENGTH_LONG).show()
+                viewModel.errorMostrat()
+            }
+        }
+    }
+
+    /**
+     * Mostra el text de llista buida. Mentre es carrega (o si la consulta encara
+     * no ha acabat, contactes == null) no se sap si és buida: queda amagat.
+     */
+    private fun actualitzaTextBuit(contactes: List<Contacte>?) {
+        val esBuida = viewModel.carregant.value != true && contactes?.isEmpty() == true
+        txtBuit.visibility = if (esBuida) View.VISIBLE else View.GONE
+        txtBuit.setText(
+            if (etCerca.text.isBlank()) R.string.txt_buit else R.string.txt_buit_cerca
+        )
+    }
+
+    /** L'Intent explícit només porta l'id; la fitxa busca la resta a la base de dades. */
+    private fun obreDetall(contacte: Contacte) {
+        val intent = Intent(this, ContacteDetallActivity::class.java)
+        intent.putExtra(ContacteDetallActivity.EXTRA_ID, contacte.id)
+        startActivity(intent)
+    }
+
+    private fun obreAfegir() {
+        startActivity(Intent(this, AfegirContacteActivity::class.java))
+    }
+
+    /** Sense permís no fa res: l'app continua funcionant sense notificacions. */
+    private fun notificaCarrega(quantitat: Int) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        if (quantitat > 0) Notificacions.mostra(this, quantitat)
     }
 
     /**
@@ -106,15 +160,13 @@ class MainActivity : AppCompatActivity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQUEST_NOTIFICACIONS) {
-            val concedit = grantResults.isNotEmpty() &&
-                grantResults[0] == PackageManager.PERMISSION_GRANTED
-            if (concedit) {
-                // TODO 5a: mostra la notificació amb el total de l'última
-                //          importació correcta (no el nombre filtrat per la
-                //          cerca). Si encara no ha arribat cap event, pots
-                //          fer servir `adapter.itemCount`.
+            // Resultat buit: la petició s'ha interromput, l'usuari no ha respost.
+            if (grantResults.isEmpty()) return
+            if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // El total importat, no el nombre de files filtrades per la cerca.
+                notificaCarrega(if (totalCarregats > 0) totalCarregats else adapter.itemCount)
             } else {
-                // TODO 5b: avisa l'usuari que no es mostraran notificacions.
+                Toast.makeText(this, R.string.permis_denegada, Toast.LENGTH_LONG).show()
             }
         }
     }
